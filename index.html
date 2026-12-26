@@ -53,14 +53,14 @@ h1{font-size:clamp(52px,6.4vw,130px);line-height:1;letter-spacing:-.02em}
 .two button[aria-pressed=true]{opacity:1}.two [aria-pressed=true] span{border-color:#fff}@media(hover:hover){.two button:hover{opacity:1}}
 #cf{display:grid;width:min(440px,100%);margin-top:clamp(56px,23.5vh,190px)}#cf>input:not(.sr),#cf textarea{all:unset;box-sizing:border-box;width:100%;min-height:46px;padding:12px 0;border-bottom:1px solid #ffffff80;text-align:left;font-size:16px;line-height:1.35;text-transform:none;cursor:text}
 #cf textarea{min-height:34px;margin-top:12px;padding:0 0 12px;resize:none;field-sizing:content;max-height:112px;overflow-y:auto;white-space:pre-wrap;overflow-wrap:break-word}#cf ::placeholder{color:#fff;opacity:.7;text-transform:uppercase;font-size:var(--sm)}#cf :is(input,textarea):focus{border-color:#fff}
-#snd{justify-self:center;display:flex;align-items:center;min-height:44px;margin-top:14px;padding:0 10px}#snd:disabled{opacity:.5}#said{text-transform:none;min-height:1.3em}#said a{text-decoration:underline}
+#cf.off>:is(input,textarea,#snd){display:none!important}#ad{text-transform:none;font-size:16px;line-height:1.25;overflow-wrap:anywhere}#ad button{display:block;margin:0 auto;padding:12px 8px}#snd{justify-self:center;display:flex;align-items:center;min-height:44px;margin-top:14px;padding:0 10px}#snd:disabled{opacity:.5}#said{text-transform:none;min-height:1.3em}#said a{text-decoration:underline}
 #pl{position:fixed;z-index:3;left:var(--in);right:var(--in);bottom:calc(20px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:18px;transform:translateY(120px);visibility:hidden;transition:transform .25s,visibility .25s}
 .playing #pl{transform:none;visibility:visible}
 #pl img{width:52px;height:52px;flex:none}#pl p{flex:none;max-width:200px;line-height:1.3}#pl small{font-size:inherit;opacity:.65;display:block}
 #pl input{flex:1;appearance:none;-webkit-appearance:none;height:44px;margin:0;cursor:pointer;background:linear-gradient(#fff,#fff) 0 50%/var(--p,0%) 2px no-repeat,linear-gradient(#ffffff59,#ffffff59) 0 50%/100% 1px no-repeat}
 #pl input::-webkit-slider-thumb{-webkit-appearance:none;width:2px;height:12px;background:#fff}#pl input::-moz-range-thumb{width:2px;height:12px;border:0;border-radius:0;background:#fff}
 #tm{font-variant-numeric:tabular-nums;min-width:38px;text-align:right}
-#pp{width:44px;height:44px;display:grid;place-items:center;margin-right:-14px}#pp svg{width:14px;height:14px;fill:#fff}#pp .b,.on2 #pp .a{display:none}.on2 #pp .b{display:block}
+#bt{display:flex;margin-right:-14px}#bt button{width:40px;height:44px;display:grid;place-items:center}#bt svg{width:14px;height:14px;fill:#fff}#bt .sk svg{width:13px}.one .sk{display:none!important}#pp .b,.on2 #pp .a{display:none}.on2 #pp .b{display:block}
 #sc{opacity:.65;padding:14px 0}#sc:hover{opacity:1}
 #w{position:fixed;left:-400px;bottom:0;width:320px;height:166px;border:0;opacity:0;pointer-events:none}
 /* words stay on the wall: --hd is where his cap starts when the photo fills the width */
@@ -76,7 +76,7 @@ h1{font-size:clamp(52px,6.4vw,130px);line-height:1;letter-spacing:-.02em}
  #sets{padding:70px 0 120px}#sets>div{width:100%}.names{margin:22px 20px 0;font-size:13px}.vid svg{width:54px}
  #say{font-size:clamp(17px,5.1vw,26px)}#read{margin-top:8px}
  .tabs{left:20px;right:20px;display:grid;gap:0;border:0}.tabs button{padding:0;min-height:40px;display:flex;align-items:center;font-size:13px}.tabs button[aria-pressed=true]:before{display:none}
- #pl{gap:12px}#pl p{max-width:34vw}#sc{display:none}#pl img{width:44px;height:44px}}
+ #pl{gap:12px}#pl p{max-width:42vw}#pl:not(.one) #tm{display:none}#pl:not(.one) #ll span{display:none}#bt button{width:38px}#sc{display:none}#pl img{width:44px;height:44px}}
 /* phones: the menu sits at the bottom, by the thumb. Player and links stack above it */
 @media(max-width:760px) and (max-aspect-ratio:1/1){:root{--nb:calc(54px + env(safe-area-inset-bottom))}
  nav{inset:auto 0 0;height:var(--nb);padding-bottom:env(safe-area-inset-bottom)}nav a{min-height:54px}
@@ -94,12 +94,12 @@ h1{font-size:clamp(52px,6.4vw,130px);line-height:1;letter-spacing:-.02em}
 <section id="home"><h1 tabindex="-1">Ky William</h1></section>
 
 <section id="releases"><h2 class="sr" tabindex="-1">Releases</h2>
-<!-- data-sc: what the player loads. Without it, the name opens the link instead. -->
+<!-- data-sc: SoundCloud tracks for the player, "Title|user/track", split by ; -->
 <div class="list p">
-<a class="row" href="https://open.spotify.com/album/2Xt3CVmOBoX7SR0xSBfw8y" data-sc="https://soundcloud.com/thefactory93/ky-william-after-midnight" data-c="cover-midnight.webp" data-t="After Midnight" data-l="Factory 93">After Midnight EP<small>Factory 93</small></a>
-<a class="row" href="https://ffm.to/cc005" data-sc="https://api.soundcloud.com/playlists/2315005506" data-c="cover-cowboy.webp" data-t="Cold Cowboy" data-l="Club Cowgirl">Cold Cowboy EP<small>Club Cowgirl</small></a>
-<a class="row" href="https://open.spotify.com/album/7L7VuYoCHqeDcKWHrLc31d" data-sc="https://soundcloud.com/andherarecords/dont-go" data-c="cover-dontgo.webp" data-t="Don't Go" data-l="Andhera Records">Don't Go EP<small>Andhera Records</small></a>
-<a class="row" href="https://open.spotify.com/album/6faKPrFrBk5MDuJ4x2vutK">Skin<small>Southern Fried</small></a></div>
+<a class="row" href="https://open.spotify.com/album/2Xt3CVmOBoX7SR0xSBfw8y" data-sc="After Midnight|thefactory93/ky-william-after-midnight;What U Want|thefactory93/ky-william-what-u-want;Crazy|thefactory93/ky-william-crazy" data-c="cover-midnight.webp" data-l="After Midnight EP">After Midnight EP<small>Factory 93</small></a>
+<a class="row" href="https://ffm.to/cc005" data-sc="Cold Gettin Bigger|kywilliam/ky-william-cold-gettin-bigger-extended-mix-1;Release The Tension|kywilliam/ky-william-suadi-release-the-tension-extended-mix-2" data-c="cover-cowboy.webp" data-l="Cold Cowboy EP">Cold Cowboy EP<small>Club Cowgirl</small></a>
+<a class="row" href="https://open.spotify.com/album/7L7VuYoCHqeDcKWHrLc31d" data-sc="Don't Go|andherarecords/dont-go;Breakbeat|andherarecords/breakbeat" data-c="cover-dontgo.webp" data-l="Don't Go EP">Don't Go EP<small>Andhera Records</small></a>
+<a class="row" href="https://open.spotify.com/album/6faKPrFrBk5MDuJ4x2vutK" data-sc="Skin|kywilliam-sc/skin-feat-any-zee" data-c="cover-skin.webp" data-l="Southern Fried">Skin<small>Southern Fried</small></a></div>
 <div class="ft"><a href="https://open.spotify.com/artist/2dIpuJtQApGRmGeUobllYq"><span>Spotify</span></a><a href="https://soundcloud.com/kywilliam"><span>SoundCloud</span></a><a href="https://www.beatport.com/artist/ky-william/789011"><span>Beatport</span></a></div></section>
 
 <section id="shows"><h2 class="sr" tabindex="-1">Upcoming shows</h2>
@@ -112,8 +112,8 @@ h1{font-size:clamp(52px,6.4vw,130px);line-height:1;letter-spacing:-.02em}
 <section id="sets"><h2 class="sr" tabindex="-1">Sets</h2><div>
 <a class="vid" id="hor" href="https://www.youtube.com/watch?v=j7TM01-7rAo" aria-label="Play Ky William at HÖR Berlin"><img src="hor.webp" alt="" loading="lazy" width="1280" height="720"><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="30" fill="#fff"/><path d="M24 18v24l19-12z" fill="#111"/></svg></a>
 <div class="names">
-<button data-sc="https://soundcloud.com/gs5_music/reprieve-records-radio-013-ky" data-t="Reprieve Records Radio" data-l="Episode 013"><span>Reprieve Records Radio</span></button>
-<button data-sc="https://soundcloud.com/scarlett_omalley/club-cowgirl-radio-001-ky" data-t="Club Cowgirl Radio" data-l="Episode 001"><span>Club Cowgirl Radio</span></button></div></div></section>
+<button data-sc="Reprieve Records Radio|gs5_music/reprieve-records-radio-013-ky" data-l="Episode 013"><span>Reprieve Records Radio</span></button>
+<button data-sc="Club Cowgirl Radio|scarlett_omalley/club-cowgirl-radio-001-ky" data-l="Episode 001"><span>Club Cowgirl Radio</span></button></div></div></section>
 
 <section id="label"><h2 class="sr" tabindex="-1">Label</h2><a href="https://www.andherarecs.com"><img class="eye" src="eye-yellow.webp" alt="" width="200" height="169"><b>Andhera Records</b><span class="u">Visit the label</span></a></section>
 
@@ -126,12 +126,13 @@ h1{font-size:clamp(52px,6.4vw,130px);line-height:1;letter-spacing:-.02em}
 <button aria-pressed="false" data-u="time-alone-is-time-well-spent">Time alone is time well spent</button></div></section>
 
 <section id="contact"><h2 class="sr" tabindex="-1">Contact</h2>
-<form id="cf" action="https://formsubmit.co/gabrielle@analog-a.com" method="post"><div class="two"><button type="button" aria-pressed="true" data-to="gabrielle@analog-a.com" data-cc="siobhan@analog-a.com"><span>Bookings</span></button><button type="button" aria-pressed="false" data-to="info@plus5mgmt.com" data-cc=""><span>Management</span></button></div>
+<form id="cf" class="off" action="https://formsubmit.co/gabrielle@analog-a.com" method="post"><div class="two"><button type="button" aria-pressed="true" data-to="gabrielle@analog-a.com" data-cc="siobhan@analog-a.com"><span>Bookings</span></button><button type="button" aria-pressed="false" data-to="info@plus5mgmt.com" data-cc=""><span>Management</span></button></div>
+<p id="ad" hidden></p>
 <input name="name" placeholder="Name" aria-label="Name" autocomplete="name" required maxlength="100"><input name="email" type="email" placeholder="Email" aria-label="Email" autocomplete="email" required maxlength="200"><textarea name="message" rows="1" placeholder="Message" aria-label="Message" required maxlength="4000"></textarea>
 <input name="_honey" class="sr" tabindex="-1" autocomplete="off" aria-hidden="true"><button id="snd"><span class="u">Send</span></button><p id="said" role="status"></p></form>
 <div class="ft"><a href="https://www.instagram.com/kywilliam"><span>Instagram</span></a><a href="https://twitter.com/KyWilliammusic"><span>X</span></a><a href="https://laylo.com/kywilliam"><span>Get my texts</span></a><a href="https://tstack.app/ky-william"><span>Send promos</span></a></div></section>
 </main>
-<div id="pl" role="region" aria-label="Player"><img alt="" id="cv" src="cover-midnight.webp"><p><span id="tt"></span><small id="ll"></small></p><input type="range" id="sk" min="0" max="1000" value="0" step="1" aria-label="Seek"><span id="tm">0:00</span><a id="sc" href="https://soundcloud.com/kywilliam">SoundCloud</a><button id="pp" aria-label="Pause"><svg class="a" viewBox="0 0 14 14"><path d="M1 0v14l12-7z"/></svg><svg class="b" viewBox="0 0 14 14"><path d="M1 0h4v14H1zM9 0h4v14H9z"/></svg></button></div>
+<div id="pl" role="region" aria-label="Player"><img alt="" id="cv" src="cover-midnight.webp"><p><span id="tt"></span><small id="ll"></small></p><input type="range" id="sk" min="0" max="1000" value="0" step="1" aria-label="Seek"><span id="tm">0:00</span><a id="sc" href="https://soundcloud.com/kywilliam">SoundCloud</a><span id="bt"><button id="pv" class="sk" aria-label="Previous track"><svg viewBox="0 0 14 14"><path d="M12 1v12L4 7zM2 1h2v12H2z"/></svg></button><button id="pp" aria-label="Pause"><svg class="a" viewBox="0 0 14 14"><path d="M1 0v14l12-7z"/></svg><svg class="b" viewBox="0 0 14 14"><path d="M1 0h4v14H1zM9 0h4v14H9z"/></svg></button><button id="nx" class="sk" aria-label="Next track"><svg viewBox="0 0 14 14"><path d="M2 1v12l8-6zM10 1h2v12h-2z"/></svg></button></span></div>
 <script>{
 const $=i=>document.getElementById(i),all=s=>[...document.querySelectorAll(s)],B=document.body;
 // Pages
@@ -155,29 +156,35 @@ const f=ms=>{const s=Math.floor(ms/1000),h=Math.floor(s/3600),m=Math.floor(s/60)
 const state=on=>{B.classList.toggle("on2",on);$("pp").setAttribute("aria-label",on?"Pause":"Play")};
 const show=(p,t)=>{if(drag)return;$("sk").value=p*1000;$("sk").style.setProperty("--p",p*100+"%");$("tm").textContent=f(t)};
 function bind(){const E=SC.Widget.Events;
-  W.bind(E.PLAY,()=>{state(true);W.getDuration(d=>dur=d);setTimeout(()=>W.getCurrentSound(s=>{if(s&&s.permalink_url)$("sc").href=s.permalink_url}),1500)});
-  W.bind(E.PAUSE,()=>state(false));W.bind(E.FINISH,()=>state(false));
+  W.bind(E.PLAY,()=>{state(true);W.getDuration(d=>dur=d)});
+  W.bind(E.PAUSE,()=>state(false));W.bind(E.FINISH,()=>{state(false);if(at<q.length-1)load(at+1)});
   W.bind(E.PLAY_PROGRESS,e=>show(e.relativePosition,e.currentPosition))}
-function play(a){
-  const d=a.dataset,u=d.sc;stopVideo();
-  if(now==a){W.toggle();return}
-  now=a;dur=0;all("[data-sc]").forEach(x=>x.classList.toggle("now",x==a));
-  $("cv").hidden=!d.c;if(d.c)$("cv").src=d.c;$("tt").textContent=d.t;$("ll").textContent=d.l;show(0,0);
-  $("sc").href=u.includes("api.")?"https://soundcloud.com/kywilliam":u;B.classList.add("playing");
+const list=a=>a.dataset.sc.split(";").map(x=>{const[t,u]=x.split("|");return{t,u:"https://soundcloud.com/"+u}});
+let q=[],at=0;
+function load(n){
+  at=(n+q.length)%q.length;const{t,u}=q[at],d=now.dataset;stopVideo();dur=0;
+  $("tt").textContent=t;$("ll").innerHTML="<span></span>"+(q.length>1?(at+1)+" of "+q.length:"");$("ll").firstChild.textContent=d.l+(q.length>1?", ":"");$("sc").href=u;show(0,0);
   if(W)W.load(u,{auto_play:true,show_artwork:false});
   else{const i=document.createElement("iframe");i.id="w";i.allow="autoplay";i.title="SoundCloud player";i.tabIndex=-1;i.setAttribute("aria-hidden","true");
     i.src="https://w.soundcloud.com/player/?auto_play=true&show_artwork=false&url="+encodeURIComponent(u);B.append(i);W=SC.Widget(i);bind()}
 }
+function play(a){
+  if(now==a){stopVideo();W.toggle();return}
+  now=a;q=list(a);all("[data-sc]").forEach(x=>x.classList.toggle("now",x==a));
+  $("cv").hidden=!a.dataset.c;if(a.dataset.c)$("cv").src=a.dataset.c;$("pl").classList.toggle("one",q.length<2);B.classList.add("playing");load(0)
+}
+$("pv").onclick=()=>load(at-1);$("nx").onclick=()=>load(at+1);
 all("[data-sc]").forEach(a=>a.addEventListener("click",e=>{
   if(e.metaKey||e.ctrlKey||e.shiftKey)return;
-  if(blocked||!window.SC){if(a.tagName=="BUTTON")open(a.dataset.sc,"_blank","noopener");return}
+  if(blocked||!window.SC){if(a.tagName=="BUTTON")open(list(a)[0].u,"_blank","noopener");return}
   e.preventDefault();play(a)}));
 $("pp").onclick=()=>W&&W.toggle();
 $("sk").oninput=()=>{drag=true;$("sk").style.setProperty("--p",$("sk").value/10+"%");$("tm").textContent=f(dur*$("sk").value/1000)};
 $("sk").onchange=()=>{drag=false;if(W&&dur)W.seekTo(dur*$("sk").value/1000)};
-// Contact box: goes to whichever team is picked
+// Contact box: goes to whichever team is picked. While the form has class "off" it shows the emails instead, tap to copy
 const cf=$("cf"),team=()=>cf.querySelector("[aria-pressed=true]");
-all(".two button").forEach(b=>b.onclick=()=>{all(".two button").forEach(x=>x.setAttribute("aria-pressed",x==b));cf.action="https://formsubmit.co/"+b.dataset.to;$("said").textContent=""});
+all(".two button").forEach(b=>b.onclick=()=>{all(".two button").forEach(x=>x.setAttribute("aria-pressed",x==b));cf.action="https://formsubmit.co/"+b.dataset.to;$("said").textContent="";mails()});
+function mails(){if(!cf.classList.contains("off"))return;const t=team().dataset,p=$("ad");p.hidden=false;p.replaceChildren(...[t.to,t.cc].filter(Boolean).map(m=>{const b=document.createElement("button");b.type="button";b.innerHTML="<span class=u></span>";b.firstChild.textContent=m;b.onclick=()=>navigator.clipboard.writeText(m).then(()=>$("said").textContent="Copied",()=>location.href="mailto:"+m);return b}))}mails();
 cf.onsubmit=async e=>{e.preventDefault();const t=team(),d=Object.fromEntries(new FormData(cf));if(d._honey)return;
   $("snd").disabled=true;$("said").textContent="Sending";
   try{const r=await fetch("https://formsubmit.co/ajax/"+t.dataset.to,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({...d,_replyto:d.email,_cc:t.dataset.cc,_template:"table",_subject:"Ky William "+t.textContent.toLowerCase()+": "+d.name})}),j=await r.json();
