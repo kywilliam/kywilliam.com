@@ -105,8 +105,8 @@ h1{font-size:clamp(52px,6.4vw,130px);line-height:1;letter-spacing:-.02em}
 <section id="shows"><h2 class="sr" tabindex="-1">Upcoming shows</h2>
 <!-- data-day: the show drops off the page the day after -->
 <div class="list">
-<a class="row" data-day="2026-12-31" href="https://www.bandsintown.com/t/109258957">Dec 31 <br><span>Portland</span><small>Secret Grove, tickets</small></a>
-<a class="row" data-day="2027-02-26" href="https://www.bandsintown.com/t/109271223">Feb 26 <br>Philadelphia<small>Theory, tickets</small></a>
+<a class="row" data-day="2026-12-31" href="https://ra.co/events/2603567">Dec 31 <br><span>Portland</span><small>Secret Grove, tickets</small></a>
+<a class="row" data-day="2027-02-26" href="https://dice.fm/event/2ow2e6-ky-william-26th-feb-theory-philadelphia-tickets">Feb 26 <br>Philadelphia<small>Theory, tickets</small></a>
 <p id="none" hidden>No shows up right now</p></div></section>
 
 <section id="sets"><h2 class="sr" tabindex="-1">Sets</h2><div>
@@ -181,7 +181,7 @@ all(".two button").forEach(b=>b.onclick=()=>{all(".two button").forEach(x=>x.set
 cf.onsubmit=async e=>{e.preventDefault();const t=team(),d=Object.fromEntries(new FormData(cf));if(d._honey)return;
   $("snd").disabled=true;$("said").textContent="Sending";
   try{const r=await fetch("https://formsubmit.co/ajax/"+t.dataset.to,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({...d,_replyto:d.email,_cc:t.dataset.cc,_template:"table",_subject:"Ky William "+t.textContent.toLowerCase()+": "+d.name})}),j=await r.json();
-    if(!r.ok||String(j.success)!="true")throw 0;$("said").textContent="Sent.";cf.reset()}
+    if(!r.ok||String(j.success)!="true")throw 0;$("said").textContent="Sent.";cf.reset();window.fbq&&fbq("track","Lead")}
   catch{$("said").textContent="That didn't send. Email "+[t.dataset.to,t.dataset.cc].filter(Boolean).join(", ")}
   $("snd").disabled=false};
 // HÖR video loads only when it is clicked
@@ -193,4 +193,6 @@ all('a[href^="http"]').forEach(a=>{a.target="_blank";a.rel="noopener"});
 addEventListener("hashchange",go);go(true);
 }</script>
 <script async src="https://w.soundcloud.com/player/api.js"></script>
+<script>/* Meta pixel, only on the real site. Lead = contact box sent */
+if(/(^|\.)kywilliam\.com$/.test(location.hostname)){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','2975226589295609');fbq('track','PageView')}</script>
 </body></html>
