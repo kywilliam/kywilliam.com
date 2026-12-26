@@ -172,7 +172,7 @@ $("sk").onchange=()=>{drag=false;if(W&&dur)W.seekTo(dur*$("sk").value/1000)};
 // HÖR video loads only when it is clicked
 const hor=$("hor"),poster=hor.innerHTML;let vid=false;
 hor.addEventListener("click",e=>{if(blocked||e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();if(W)W.pause();vid=true;
-  hor.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/j7TM01-7rAo?autoplay=1&playsinline=1&rel=0" allow="autoplay;encrypted-media;fullscreen;picture-in-picture" allowfullscreen title="Ky William at HÖR Berlin"></iframe>'});
+  hor.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/j7TM01-7rAo?autoplay=1&start=13&playsinline=1&rel=0" allow="autoplay;encrypted-media;fullscreen;picture-in-picture" allowfullscreen title="Ky William at HÖR Berlin"></iframe>'});
 function stopVideo(){if(vid){hor.innerHTML=poster;vid=false}}
 all('a[href^="http"]').forEach(a=>{a.target="_blank";a.rel="noopener"});
 addEventListener("hashchange",go);go(true);
