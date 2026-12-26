@@ -41,7 +41,7 @@ h1{font-size:clamp(52px,6.4vw,130px);line-height:1;letter-spacing:-.02em}
 .vid svg{position:absolute;inset:0;margin:auto;width:76px}
 .names{display:flex;justify-content:center;gap:clamp(24px,5vw,72px);border-top:1px solid #ffffff59;margin-top:30px;padding-top:6px;font-size:15px}
 .names button{display:flex;align-items:center;min-height:44px}.names .now span{border-color:#fff}
-.eye{display:block;width:200px;height:169px;margin:0 auto;background:#ecc93a;-webkit-mask:url(eye.webp) center/contain no-repeat;mask:url(eye.webp) center/contain no-repeat}
+.eye{display:block;width:200px;height:169px;margin:0 auto;object-fit:contain}
 #label a{display:block;padding:10px}#label b{display:block;font-size:22px;margin:22px 0 26px}
 #say span{white-space:nowrap}#say{font-size:clamp(24px,2.5vw,48px);line-height:1.14;max-width:23em;text-wrap:balance}
 #read{display:inline-flex;align-items:center;min-height:44px;margin-top:22px}
@@ -49,8 +49,11 @@ h1{font-size:clamp(52px,6.4vw,130px);line-height:1;letter-spacing:-.02em}
 .tabs{position:absolute;left:16.6%;right:16.6%;bottom:40px;display:flex;justify-content:space-between;gap:24px;border-top:1px solid #ffffff59;transition:bottom .25s}.playing .tabs{bottom:112px}
 .tabs button{position:relative;padding:16px 0;opacity:.55;text-align:left}.tabs button[aria-pressed=true],.tabs button:hover{opacity:1}
 .tabs button[aria-pressed=true]:before{content:"";position:absolute;left:0;right:0;top:-1.5px;height:2px;background:#fff}
-.two{display:flex;gap:clamp(24px,7.6vw,110px);font-size:clamp(23px,2.5vw,48px);line-height:1.1}.two a{padding:10px 4px}
-.two a{transition:opacity .2s}@media(hover:hover){.two:has(a:hover) a:not(:hover){opacity:.35}}
+.two{display:flex;justify-content:center;gap:clamp(24px,6vw,88px);font-size:clamp(23px,2.5vw,48px);line-height:1.1;margin-bottom:22px}.two button{padding:10px 4px;opacity:.4;transition:opacity .2s}.two span{display:block;border-bottom:2px solid transparent;padding-bottom:5px}
+.two button[aria-pressed=true]{opacity:1}.two [aria-pressed=true] span{border-color:#fff}@media(hover:hover){.two button:hover{opacity:1}}
+#cf{display:grid;width:min(440px,100%);margin-top:clamp(56px,23.5vh,190px)}#cf>input:not(.sr),#cf textarea{all:unset;box-sizing:border-box;width:100%;min-height:46px;padding:12px 0;border-bottom:1px solid #ffffff80;text-align:left;font-size:16px;line-height:1.35;text-transform:none;cursor:text}
+#cf textarea{min-height:34px;margin-top:12px;padding:0 0 12px;resize:none;field-sizing:content;max-height:112px;overflow-y:auto;white-space:pre-wrap;overflow-wrap:break-word}#cf ::placeholder{color:#fff;opacity:.7;text-transform:uppercase;font-size:var(--sm)}#cf :is(input,textarea):focus{border-color:#fff}
+#snd{justify-self:center;display:flex;align-items:center;min-height:44px;margin-top:14px;padding:0 10px}#snd:disabled{opacity:.5}#said{text-transform:none;min-height:1.3em}#said a{text-decoration:underline}
 #pl{position:fixed;z-index:3;left:var(--in);right:var(--in);bottom:calc(20px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:18px;transform:translateY(120px);visibility:hidden;transition:transform .25s,visibility .25s}
 .playing #pl{transform:none;visibility:visible}
 #pl img{width:52px;height:52px;flex:none}#pl p{flex:none;max-width:200px;line-height:1.3}#pl small{font-size:inherit;opacity:.65;display:block}
@@ -62,13 +65,14 @@ h1{font-size:clamp(52px,6.4vw,130px);line-height:1;letter-spacing:-.02em}
 #w{position:fixed;left:-400px;bottom:0;width:320px;height:166px;border:0;opacity:0;pointer-events:none}
 /* words stay on the wall: --hd is where his cap starts when the photo fills the width */
 @media(max-aspect-ratio:1/1){:root{--hd:81.2vw}#bg{background-image:url(bg-t.webp);background-position:center top}
+ #cf{margin-top:0}
  section{height:max(38svh,var(--hd));min-height:0;padding:60px 20px 0;justify-content:safe center}#substack{padding-bottom:0}
  .ft,.tabs{position:fixed;bottom:calc(14px + env(safe-area-inset-bottom))}.playing .ft,.playing .tabs{bottom:calc(88px + env(safe-area-inset-bottom))}
  #sets{height:auto;padding:76px 20px 120px}#sets>div{width:100%}}
 @media(max-width:760px){:root{--in:20px;--sm:12px}
  nav{gap:0;justify-content:space-between;padding:0 14px}nav a{padding:0 4px;font-size:clamp(10.5px,3.08vw,13px)}#hm{display:none}
  h1{font-size:13.4vw}.row{padding:6px 8px;font-size:clamp(20px,5.9vw,30px)}#shows .row{font-size:clamp(26px,8.2vw,40px);padding:8px}#shows .row br{display:inline}.row span{margin:0}
- .ft{gap:12px}#label b{font-size:18px;margin:14px 0 10px}.eye{width:120px;height:101px}
+ .two{font-size:22px;margin-bottom:2px}#cf>input:not(.sr),#cf textarea{min-height:42px;padding:10px 0}#cf textarea{min-height:32px;margin-top:10px;padding:0 0 10px;max-height:54px}#snd{margin-top:4px}.ft{gap:12px}#label b{font-size:18px;margin:14px 0 10px}.eye{width:120px;height:101px}
  #sets{padding:70px 0 120px}#sets>div{width:100%}.names{margin:22px 20px 0;font-size:13px}.vid svg{width:54px}
  #say{font-size:clamp(17px,5.1vw,26px)}#read{margin-top:8px}
  .tabs{left:20px;right:20px;display:grid;gap:0;border:0}.tabs button{padding:0;min-height:40px;display:flex;align-items:center;font-size:13px}.tabs button[aria-pressed=true]:before{display:none}
@@ -77,7 +81,7 @@ h1{font-size:clamp(52px,6.4vw,130px);line-height:1;letter-spacing:-.02em}
 @media(max-width:760px) and (max-aspect-ratio:1/1){:root{--nb:calc(54px + env(safe-area-inset-bottom))}
  nav{inset:auto 0 0;height:var(--nb);padding-bottom:env(safe-area-inset-bottom)}nav a{min-height:54px}
  section{padding-top:calc(24px + env(safe-area-inset-top))}#sets{padding:calc(28px + env(safe-area-inset-top)) 0 calc(var(--nb) + 90px)}
- #substack{padding-top:calc(76px + env(safe-area-inset-top))}#home{padding-top:calc(78px + env(safe-area-inset-top))}#contact{padding-top:calc(100px + env(safe-area-inset-top))}
+ #substack{padding-top:calc(76px + env(safe-area-inset-top))}#home{padding-top:calc(78px + env(safe-area-inset-top))}#contact{padding-top:calc(26px + env(safe-area-inset-top))}
  .ft,.tabs{bottom:calc(var(--nb) + 2px)}#pl{bottom:calc(var(--nb) + 6px)}.playing .ft,.playing .tabs{bottom:calc(var(--nb) + 62px)}}
 @media(max-width:900px) and (min-width:761px){nav{gap:14px}#hm{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -111,7 +115,7 @@ h1{font-size:clamp(52px,6.4vw,130px);line-height:1;letter-spacing:-.02em}
 <button data-sc="https://soundcloud.com/gs5_music/reprieve-records-radio-013-ky" data-t="Reprieve Records Radio" data-l="Episode 013"><span>Reprieve Records Radio</span></button>
 <button data-sc="https://soundcloud.com/scarlett_omalley/club-cowgirl-radio-001-ky" data-t="Club Cowgirl Radio" data-l="Episode 001"><span>Club Cowgirl Radio</span></button></div></div></section>
 
-<section id="label"><h2 class="sr" tabindex="-1">Label</h2><a href="https://www.andherarecs.com"><i class="eye"></i><b>Andhera Records</b><span class="u">Visit the label</span></a></section>
+<section id="label"><h2 class="sr" tabindex="-1">Label</h2><a href="https://www.andherarecs.com"><img class="eye" src="eye-yellow.webp" alt="" width="200" height="169"><b>Andhera Records</b><span class="u">Visit the label</span></a></section>
 
 <section id="substack"><h2 class="sr" tabindex="-1">Substack</h2>
 <p id="say">I'm here to tell you that real <span>long-term</span> artist development really still works, and it shouldn't be a lost art.</p>
@@ -122,7 +126,9 @@ h1{font-size:clamp(52px,6.4vw,130px);line-height:1;letter-spacing:-.02em}
 <button aria-pressed="false" data-u="time-alone-is-time-well-spent">Time alone is time well spent</button></div></section>
 
 <section id="contact"><h2 class="sr" tabindex="-1">Contact</h2>
-<div class="two"><a href="mailto:gabrielle@analog-a.com,siobhan@analog-a.com?subject=Ky%20William%20booking">Bookings</a><a href="mailto:info@plus5mgmt.com?subject=Ky%20William">Management</a></div>
+<form id="cf" action="https://formsubmit.co/gabrielle@analog-a.com" method="post"><div class="two"><button type="button" aria-pressed="true" data-to="gabrielle@analog-a.com" data-cc="siobhan@analog-a.com"><span>Bookings</span></button><button type="button" aria-pressed="false" data-to="info@plus5mgmt.com" data-cc=""><span>Management</span></button></div>
+<input name="name" placeholder="Name" aria-label="Name" autocomplete="name" required maxlength="100"><input name="email" type="email" placeholder="Email" aria-label="Email" autocomplete="email" required maxlength="200"><textarea name="message" rows="1" placeholder="Message" aria-label="Message" required maxlength="4000"></textarea>
+<input name="_honey" class="sr" tabindex="-1" autocomplete="off" aria-hidden="true"><button id="snd"><span class="u">Send</span></button><p id="said" role="status"></p></form>
 <div class="ft"><a href="https://www.instagram.com/kywilliam"><span>Instagram</span></a><a href="https://twitter.com/KyWilliammusic"><span>X</span></a><a href="https://laylo.com/kywilliam"><span>Get my texts</span></a><a href="https://tstack.app/ky-william"><span>Send promos</span></a></div></section>
 </main>
 <div id="pl" role="region" aria-label="Player"><img alt="" id="cv" src="cover-midnight.webp"><p><span id="tt"></span><small id="ll"></small></p><input type="range" id="sk" min="0" max="1000" value="0" step="1" aria-label="Seek"><span id="tm">0:00</span><a id="sc" href="https://soundcloud.com/kywilliam">SoundCloud</a><button id="pp" aria-label="Pause"><svg class="a" viewBox="0 0 14 14"><path d="M1 0v14l12-7z"/></svg><svg class="b" viewBox="0 0 14 14"><path d="M1 0h4v14H1zM9 0h4v14H9z"/></svg></button></div>
@@ -169,6 +175,15 @@ all("[data-sc]").forEach(a=>a.addEventListener("click",e=>{
 $("pp").onclick=()=>W&&W.toggle();
 $("sk").oninput=()=>{drag=true;$("sk").style.setProperty("--p",$("sk").value/10+"%");$("tm").textContent=f(dur*$("sk").value/1000)};
 $("sk").onchange=()=>{drag=false;if(W&&dur)W.seekTo(dur*$("sk").value/1000)};
+// Contact box: goes to whichever team is picked
+const cf=$("cf"),team=()=>cf.querySelector("[aria-pressed=true]");
+all(".two button").forEach(b=>b.onclick=()=>{all(".two button").forEach(x=>x.setAttribute("aria-pressed",x==b));cf.action="https://formsubmit.co/"+b.dataset.to;$("said").textContent=""});
+cf.onsubmit=async e=>{e.preventDefault();const t=team(),d=Object.fromEntries(new FormData(cf));if(d._honey)return;
+  $("snd").disabled=true;$("said").textContent="Sending";
+  try{const r=await fetch("https://formsubmit.co/ajax/"+t.dataset.to,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({...d,_replyto:d.email,_cc:t.dataset.cc,_template:"table",_subject:"Ky William "+t.textContent.toLowerCase()+": "+d.name})}),j=await r.json();
+    if(!r.ok||String(j.success)!="true")throw 0;$("said").textContent="Sent.";cf.reset()}
+  catch{$("said").textContent="That didn't send. Email "+[t.dataset.to,t.dataset.cc].filter(Boolean).join(", ")}
+  $("snd").disabled=false};
 // HÖR video loads only when it is clicked
 const hor=$("hor"),poster=hor.innerHTML;let vid=false;
 hor.addEventListener("click",e=>{if(blocked||e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();if(W)W.pause();vid=true;
