@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Ky William</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#7d5f06">
+<meta name="description" content="Ky William. Releases, shows, sets, Andhera Records, bookings and management.">
+<link rel="canonical" href="https://kywilliam.com/">
+<meta property="og:type" content="website"><meta property="og:title" content="Ky William"><meta property="og:url" content="https://kywilliam.com/">
+<meta property="og:description" content="Releases, shows, sets and Andhera Records."><meta property="og:image" content="https://kywilliam.com/share.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+<link rel="preload" href="as.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="bg-w.webp" as="image" media="(min-aspect-ratio:1/1)"><link rel="preload" href="bg-t.webp" as="image" media="(max-aspect-ratio:1/1)">
+<style>
+@font-face{font-family:AS;src:url(as.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+20-21,U+23-26,U+28-7E}
+:root{color-scheme:dark;--in:35px;--big:clamp(30px,3.06vw,60px);--sm:14px}
+*{box-sizing:border-box;margin:0;min-width:0}
+html,body{height:100%}
+body{background:#7d5f06;color:#fff;font:700 var(--sm)/1.25 AS,"Helvetica Neue",Helvetica,Arial,sans-serif;text-transform:uppercase;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+#bg{position:fixed;inset:0;height:100lvh;background:url(bg-w.webp) center/cover;z-index:-1}
+a{color:inherit;text-decoration:none}button{all:unset;box-sizing:border-box;cursor:pointer}
+:focus-visible{outline:2px solid #fff;outline-offset:5px}[tabindex="-1"]:focus{outline:0}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+nav{position:fixed;inset:0 0 auto;z-index:3;height:56px;display:flex;justify-content:center;gap:34px}
+nav a{display:flex;align-items:center;min-height:56px;padding:0 6px}
+#hm{position:absolute;left:calc(var(--in) - 6px)}#hm[aria-current]{display:none}
+nav span,.u{border-bottom:2px solid transparent;padding:4px 0 3px}.u,nav [aria-current] span{border-color:#fff}
+section{display:none;position:relative;min-height:100svh;padding:76px var(--in) 116px;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+section.on{display:flex}
+h1{font-size:clamp(52px,6.4vw,130px);line-height:1;letter-spacing:-.02em}
+.list{display:grid;justify-items:center}
+.row{display:block;padding:11px 8px;font-size:var(--big);line-height:1.03;transition:opacity .2s}
+.row small{display:block;font-size:var(--sm);line-height:1.25;margin-top:5px}.row br{display:none}.row span{margin-left:.1em}
+#shows .row{padding:13px 8px}
+.ft{position:absolute;left:0;right:0;bottom:20px;display:flex;justify-content:center;gap:28px;transition:bottom .25s}
+.ft a{display:flex;align-items:center;min-height:44px;padding:0 6px}
+.playing .ft{bottom:98px}
+@media(hover:hover){nav a:hover span,.ft a:hover span,.names button:hover span{border-color:#fff}.ft span,.names span{border-bottom:2px solid transparent;padding:4px 0 3px}
+.list:hover .row:not(:hover){opacity:.35}}
+.playing .list.p .row:not(.now){opacity:.35}.playing .list.p:hover .row:hover{opacity:1}
+#sets>div{width:min(960px,100%,calc((100svh - 290px)*16/9))}
+.vid{display:block;position:relative;aspect-ratio:16/9;background:#111}.vid img,.vid iframe{display:block;width:100%;height:100%;border:0;object-fit:cover}
+.vid svg{position:absolute;inset:0;margin:auto;width:76px}
+.names{display:flex;justify-content:space-between;border-top:1px solid #ffffff59;margin-top:30px;padding-top:6px;font-size:15px}
+.names button{display:flex;align-items:center;min-height:44px}.names .now span{border-color:#fff}
+.eye{display:block;width:200px;height:169px;margin:0 auto;background:#ecc93a;-webkit-mask:url(eye.webp) center/contain no-repeat;mask:url(eye.webp) center/contain no-repeat}
+#label a{display:block;padding:10px}#label b{display:block;font-size:22px;margin:22px 0 26px}
+#say span{white-space:nowrap}#say{font-size:clamp(24px,2.5vw,48px);line-height:1.14;max-width:23em;text-wrap:balance}
+#read{display:inline-flex;align-items:center;min-height:44px;margin-top:22px}
+#substack{padding-bottom:170px}
+.tabs{position:absolute;left:16.6%;right:16.6%;bottom:40px;display:flex;justify-content:space-between;gap:24px;border-top:1px solid #ffffff59;transition:bottom .25s}.playing .tabs{bottom:112px}
+.tabs button{position:relative;padding:16px 0;opacity:.55;text-align:left}.tabs button[aria-pressed=true],.tabs button:hover{opacity:1}
+.tabs button[aria-pressed=true]:before{content:"";position:absolute;left:0;right:0;top:-1.5px;height:2px;background:#fff}
+.two{display:flex;gap:clamp(24px,7.6vw,110px);font-size:clamp(23px,2.5vw,48px);line-height:1.1}.two a{padding:10px 4px}
+@media(hover:hover){.two:hover a:not(:hover){opacity:.35}}
+#pl{position:fixed;z-index:3;left:var(--in);right:var(--in);bottom:calc(20px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:18px;transform:translateY(120px);visibility:hidden;transition:transform .25s,visibility .25s}
+.playing #pl{transform:none;visibility:visible}
+#pl img{width:52px;height:52px;flex:none}#pl p{flex:none;max-width:200px;line-height:1.3}#pl small{font-size:inherit;opacity:.65;display:block}
+#pl input{flex:1;appearance:none;-webkit-appearance:none;height:44px;margin:0;cursor:pointer;background:linear-gradient(#fff,#fff) 0 50%/var(--p,0%) 2px no-repeat,linear-gradient(#ffffff59,#ffffff59) 0 50%/100% 1px no-repeat}
+#pl input::-webkit-slider-thumb{-webkit-appearance:none;width:2px;height:12px;background:#fff}#pl input::-moz-range-thumb{width:2px;height:12px;border:0;border-radius:0;background:#fff}
+#tm{font-variant-numeric:tabular-nums;min-width:38px;text-align:right}
+#pp{width:44px;height:44px;display:grid;place-items:center;margin-right:-14px}#pp svg{width:14px;height:14px;fill:#fff}#pp .b,.on2 #pp .a{display:none}.on2 #pp .b{display:block}
+#sc{opacity:.65;padding:14px 0}#sc:hover{opacity:1}
+#w{position:fixed;left:-400px;bottom:0;width:320px;height:166px;border:0;opacity:0;pointer-events:none}
+/* words stay on the wall: --hd is where his cap starts when the photo fills the width */
+@media(max-aspect-ratio:1/1){:root{--hd:81.2vw}#bg{background-image:url(bg-t.webp);background-position:center top}
+ section{height:max(38svh,var(--hd));min-height:0;padding:60px 20px 0;justify-content:safe center}#substack{padding-bottom:0}
+ .ft,.tabs{position:fixed;bottom:calc(14px + env(safe-area-inset-bottom))}.playing .ft,.playing .tabs{bottom:calc(88px + env(safe-area-inset-bottom))}
+ #sets{height:auto;padding:76px 20px 120px}#sets>div{width:100%}}
+@media(max-width:760px){:root{--in:20px;--sm:12px}
+ nav{gap:0;justify-content:space-between;padding:0 14px}nav a{padding:0 4px;font-size:clamp(10.5px,3.08vw,13px)}#hm{display:none}
+ h1{font-size:13.4vw}.row{padding:6px 8px;font-size:clamp(20px,5.9vw,30px)}#shows .row{font-size:clamp(26px,8.2vw,40px);padding:8px}#shows .row br{display:inline}.row span{margin:0}
+ .ft{gap:12px}#label b{font-size:18px;margin:14px 0 10px}.eye{width:120px;height:101px}
+ #sets{padding:70px 0 120px}#sets>div{width:100%}.names{margin:22px 20px 0;font-size:13px}.vid svg{width:54px}
+ #say{font-size:clamp(17px,5.1vw,26px)}#read{margin-top:8px}
+ .tabs{left:20px;right:20px;display:grid;gap:0;border:0}.tabs button{padding:0;min-height:40px;display:flex;align-items:center;font-size:13px}.tabs button[aria-pressed=true]:before{display:none}
+ #pl{gap:12px}#pl p{max-width:34vw}#sc{display:none}#pl img{width:44px;height:44px}}
+/* phones: the menu sits at the bottom, by the thumb. Player and links stack above it */
+@media(max-width:760px) and (max-aspect-ratio:1/1){:root{--nb:calc(54px + env(safe-area-inset-bottom))}
+ nav{inset:auto 0 0;height:var(--nb);padding-bottom:env(safe-area-inset-bottom)}nav a{min-height:54px}
+ section{padding-top:calc(24px + env(safe-area-inset-top))}#sets{padding:calc(28px + env(safe-area-inset-top)) 0 calc(var(--nb) + 90px)}
+ #substack{padding-top:calc(76px + env(safe-area-inset-top))}#home{padding-top:calc(78px + env(safe-area-inset-top))}#contact{padding-top:calc(100px + env(safe-area-inset-top))}
+ .ft,.tabs{bottom:calc(var(--nb) + 2px)}#pl{bottom:calc(var(--nb) + 6px)}.playing .ft,.playing .tabs{bottom:calc(var(--nb) + 62px)}}
+@media(max-width:900px) and (min-width:761px){nav{gap:14px}#hm{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"MusicGroup","name":"Ky William","url":"https://kywilliam.com/","image":"https://kywilliam.com/share.jpg","genre":"House","sameAs":["https://open.spotify.com/artist/2dIpuJtQApGRmGeUobllYq","https://soundcloud.com/kywilliam","https://www.beatport.com/artist/ky-william/789011","https://www.instagram.com/kywilliam","https://twitter.com/KyWilliammusic","https://kywilliam.substack.com"]}</script>
+</head><body>
+<div id="bg" aria-hidden="true"></div>
+<nav aria-label="Main"><a href="#home" id="hm"><span>Ky William</span></a><a href="#releases"><span>Releases</span></a><a href="#shows"><span>Shows</span></a><a href="#sets"><span>Sets</span></a><a href="#label"><span>Label</span></a><a href="#substack"><span>Substack</span></a><a href="#contact"><span>Contact</span></a></nav>
+<main>
+<section id="home"><h1 tabindex="-1">Ky William</h1></section>
+
+<section id="releases"><h2 class="sr" tabindex="-1">Releases</h2>
+<!-- data-sc: what the player loads. Without it, the name opens the link instead. -->
+<div class="list p">
+<a class="row" href="https://open.spotify.com/album/2Xt3CVmOBoX7SR0xSBfw8y" data-sc="https://api.soundcloud.com/tracks/2423916282" data-c="cover-midnight.webp" data-t="After Midnight" data-l="Factory 93">After Midnight EP<small>Factory 93</small></a>
+<a class="row" href="https://ffm.to/cc005" data-sc="https://api.soundcloud.com/playlists/2315005506" data-c="cover-cowboy.webp" data-t="Cold Cowboy" data-l="Club Cowgirl">Cold Cowboy EP<small>Club Cowgirl</small></a>
+<a class="row" href="https://open.spotify.com/album/7L7VuYoCHqeDcKWHrLc31d" data-sc="https://api.soundcloud.com/playlists/2295144060" data-c="cover-dontgo.webp" data-t="Don't Go" data-l="Andhera Records">Don't Go EP<small>Andhera Records</small></a>
+<a class="row" href="https://open.spotify.com/album/6faKPrFrBk5MDuJ4x2vutK">Skin<small>Southern Fried</small></a></div>
+<div class="ft"><a href="https://open.spotify.com/artist/2dIpuJtQApGRmGeUobllYq"><span>Spotify</span></a><a href="https://soundcloud.com/kywilliam"><span>SoundCloud</span></a><a href="https://www.beatport.com/artist/ky-william/789011"><span>Beatport</span></a></div></section>
+
+<section id="shows"><h2 class="sr" tabindex="-1">Upcoming shows</h2>
+<!-- data-day: the show drops off the page the day after -->
+<div class="list">
+<a class="row" data-day="2026-12-31" href="https://www.bandsintown.com/t/109258957">Dec 31 <br><span>Portland</span><small>Secret Grove, tickets</small></a>
+<a class="row" data-day="2027-02-26" href="https://www.bandsintown.com/t/109271223">Feb 26 <br>Philadelphia<small>Theory, tickets</small></a>
+<p id="none" hidden>No shows up right now</p></div></section>
+
+<section id="sets"><h2 class="sr" tabindex="-1">Sets</h2><div>
+<a class="vid" id="hor" href="https://www.youtube.com/watch?v=j7TM01-7rAo" aria-label="Play Ky William at HÖR Berlin"><img src="hor.webp" alt="" loading="lazy" width="1280" height="720"><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="30" fill="#fff"/><path d="M24 18v24l19-12z" fill="#111"/></svg></a>
+<div class="names">
+<button data-sc="https://soundcloud.com/kywilliam/ky-william-club-space-miami-october-11-2025" data-t="Club Space" data-l="Miami"><span>Club Space</span></button>
+<button data-sc="https://soundcloud.com/kywilliam/ky-william-fabrik-madrid" data-t="Fabrik" data-l="Madrid"><span>Fabrik</span></button>
+<button data-sc="https://soundcloud.com/kywilliam/ky-william-elsewhere-open-to-close" data-t="Elsewhere" data-l="Open to close"><span>Elsewhere</span></button></div></div></section>
+
+<section id="label"><h2 class="sr" tabindex="-1">Label</h2><a href="https://www.andherarecs.com"><i class="eye"></i><b>Andhera Records</b><span class="u">Visit the label</span></a></section>
+
+<section id="substack"><h2 class="sr" tabindex="-1">Substack</h2>
+<p id="say">I'm here to tell you that real <span>long-term</span> artist development really still works, and it shouldn't be a lost art.</p>
+<a id="read" href="https://kywilliam.substack.com/p/wtf-happened-to-artist-development"><span class="u">Read it</span></a>
+<div class="tabs">
+<button aria-pressed="true" data-u="wtf-happened-to-artist-development" data-s="I'm here to tell you that real long-term artist development really still works, and it shouldn't be a lost art.">WTF happened to artist development?</button>
+<button aria-pressed="false" data-u="work-with-friends-not-logos">Work with friends, not logos</button>
+<button aria-pressed="false" data-u="time-alone-is-time-well-spent">Time alone is time well spent</button></div></section>
+
+<section id="contact"><h2 class="sr" tabindex="-1">Contact</h2>
+<div class="two"><a href="mailto:gabrielle@analog-a.com,siobhan@analog-a.com?subject=Ky%20William%20booking">Bookings</a><a href="mailto:info@plus5mgmt.com?subject=Ky%20William">Management</a></div>
+<div class="ft"><a href="https://www.instagram.com/kywilliam"><span>Instagram</span></a><a href="https://twitter.com/KyWilliammusic"><span>X</span></a><a href="https://laylo.com/kywilliam"><span>Get my texts</span></a><a href="https://tstack.app/ky-william"><span>Send promos</span></a></div></section>
+</main>
+<div id="pl" role="region" aria-label="Player"><img alt="" id="cv" src="cover-midnight.webp"><p><span id="tt"></span><small id="ll"></small></p><input type="range" id="sk" min="0" max="1000" value="0" step="1" aria-label="Seek"><span id="tm">0:00</span><a id="sc" href="https://soundcloud.com/kywilliam">SoundCloud</a><button id="pp" aria-label="Pause"><svg class="a" viewBox="0 0 14 14"><path d="M1 0v14l12-7z"/></svg><svg class="b" viewBox="0 0 14 14"><path d="M1 0h4v14H1zM9 0h4v14H9z"/></svg></button></div>
+<script>{
+const $=i=>document.getElementById(i),all=s=>[...document.querySelectorAll(s)],B=document.body;
+// Pages
+function go(first){
+  const cur=all("main section").find(s=>"#"+s.id==location.hash)||$("home");
+  all("main section").forEach(s=>s.classList.toggle("on",s==cur));
+  all("nav a").forEach(a=>a.hash=="#"+cur.id?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
+  document.title=(cur.id=="home"?"":cur.querySelector("h2").textContent+" | ")+"Ky William";scrollTo(0,0);
+  if(cur.id!="sets")stopVideo();
+  if(first!==true)cur.querySelector("h1,h2").focus({preventScroll:true});
+}
+// Shows drop off the day after
+const today=new Date().toLocaleDateString("en-CA"),rows=all("[data-day]");
+rows.forEach(r=>r.hidden=r.dataset.day<today);$("none").hidden=rows.some(r=>!r.hidden);
+// Substack
+all(".tabs button").forEach(b=>b.onclick=()=>{all(".tabs button").forEach(x=>x.setAttribute("aria-pressed",x==b));$("say").innerHTML=(b.dataset.s||b.textContent).replace("long-term","<span>long-term</span>");$("read").href="https://kywilliam.substack.com/p/"+b.dataset.u});
+// Player: SoundCloud's own widget does the playing, these are our buttons for it
+let W,blocked=false,dur=0,now=null,drag=false;
+document.addEventListener("securitypolicyviolation",()=>blocked=true);
+const f=ms=>{const s=Math.floor(ms/1000),h=Math.floor(s/3600),m=Math.floor(s/60)%60;return(h?h+":"+String(m).padStart(2,"0"):m)+":"+String(s%60).padStart(2,"0")};
+const state=on=>{B.classList.toggle("on2",on);$("pp").setAttribute("aria-label",on?"Pause":"Play")};
+const show=(p,t)=>{if(drag)return;$("sk").value=p*1000;$("sk").style.setProperty("--p",p*100+"%");$("tm").textContent=f(t)};
+function bind(){const E=SC.Widget.Events;
+  W.bind(E.PLAY,()=>{state(true);W.getDuration(d=>dur=d);W.getCurrentSound(s=>{if(s&&s.permalink_url)$("sc").href=s.permalink_url})});
+  W.bind(E.PAUSE,()=>state(false));W.bind(E.FINISH,()=>state(false));
+  W.bind(E.PLAY_PROGRESS,e=>show(e.relativePosition,e.currentPosition))}
+function play(a){
+  const d=a.dataset,u=d.sc;stopVideo();
+  if(now==a){W.toggle();return}
+  now=a;dur=0;all("[data-sc]").forEach(x=>x.classList.toggle("now",x==a));
+  $("cv").hidden=!d.c;if(d.c)$("cv").src=d.c;$("tt").textContent=d.t;$("ll").textContent=d.l;show(0,0);
+  $("sc").href=u.includes("api.")?"https://soundcloud.com/kywilliam":u;B.classList.add("playing");
+  if(W)W.load(u,{auto_play:true,show_artwork:false});
+  else{const i=document.createElement("iframe");i.id="w";i.allow="autoplay";i.title="SoundCloud player";i.tabIndex=-1;i.setAttribute("aria-hidden","true");
+    i.src="https://w.soundcloud.com/player/?auto_play=true&show_artwork=false&url="+encodeURIComponent(u);B.append(i);W=SC.Widget(i);bind()}
+}
+all("[data-sc]").forEach(a=>a.addEventListener("click",e=>{
+  if(e.metaKey||e.ctrlKey||e.shiftKey)return;
+  if(blocked||!window.SC){if(a.tagName=="BUTTON")open(a.dataset.sc,"_blank","noopener");return}
+  e.preventDefault();play(a)}));
+$("pp").onclick=()=>W&&W.toggle();
+$("sk").oninput=()=>{drag=true;$("sk").style.setProperty("--p",$("sk").value/10+"%");$("tm").textContent=f(dur*$("sk").value/1000)};
+$("sk").onchange=()=>{drag=false;if(W&&dur)W.seekTo(dur*$("sk").value/1000)};
+// HÖR video loads only when it is clicked
+const hor=$("hor"),poster=hor.innerHTML;let vid=false;
+hor.addEventListener("click",e=>{if(blocked||e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();if(W)W.pause();vid=true;
+  hor.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/j7TM01-7rAo?autoplay=1&playsinline=1&rel=0" allow="autoplay;encrypted-media;fullscreen;picture-in-picture" allowfullscreen title="Ky William at HÖR Berlin"></iframe>'});
+function stopVideo(){if(vid){hor.innerHTML=poster;vid=false}}
+all('a[href^="http"]').forEach(a=>{a.target="_blank";a.rel="noopener"});
+addEventListener("hashchange",go);go(true);
+}</script>
+<script async src="https://w.soundcloud.com/player/api.js"></script>
+</body></html>
