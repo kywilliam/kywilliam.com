@@ -165,7 +165,7 @@ function load(n){
   at=(n+q.length)%q.length;const{t,u}=q[at],d=now.dataset;stopVideo();dur=0;
   $("tt").textContent=t;$("ll").innerHTML="<span></span>"+(q.length>1?(at+1)+" of "+q.length:"");$("ll").firstChild.textContent=d.l+(q.length>1?", ":"");$("sc").href=u;show(0,0);
   if(W)W.load(u,{auto_play:true,show_artwork:false});
-  else{const i=document.createElement("iframe");i.id="w";i.allow="autoplay";i.title="SoundCloud player";i.tabIndex=-1;i.setAttribute("aria-hidden","true");
+  else{const i=document.createElement("iframe");i.id="w";i.allow="autoplay; encrypted-media";i.title="SoundCloud player";i.tabIndex=-1;i.setAttribute("aria-hidden","true");
     i.src="https://w.soundcloud.com/player/?auto_play=true&show_artwork=false&url="+encodeURIComponent(u);B.append(i);W=SC.Widget(i);bind()}
 }
 function play(a){
