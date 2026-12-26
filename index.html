@@ -91,7 +91,7 @@ h1{font-size:clamp(52px,6.4vw,130px);line-height:1;letter-spacing:-.02em}
  .row{padding:min(11px,1.3svh) 8px}
  #cf{margin-top:0}
  .eye{width:auto;height:min(150px,18svh)}#label b{margin:12px 0 14px}}
-@media(min-aspect-ratio:1/1) and (max-height:700px){.playing .ft{opacity:0;pointer-events:none}}
+@media(min-aspect-ratio:1/1) and (max-height:700px){#cf textarea{max-height:54px}.playing .ft{opacity:0;pointer-events:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"MusicGroup","name":"Ky William","url":"https://kywilliam.com/","image":"https://kywilliam.com/share.jpg","genre":"House","sameAs":["https://open.spotify.com/artist/2dIpuJtQApGRmGeUobllYq","https://soundcloud.com/kywilliam","https://www.beatport.com/artist/ky-william/789011","https://www.instagram.com/kywilliam","https://twitter.com/KyWilliammusic","https://kywilliam.substack.com"]}</script>
@@ -134,7 +134,7 @@ h1{font-size:clamp(52px,6.4vw,130px);line-height:1;letter-spacing:-.02em}
 <button aria-pressed="false" data-u="time-alone-is-time-well-spent">Time alone is time well spent</button></div></section>
 
 <section id="contact"><h2 class="sr" tabindex="-1">Contact</h2>
-<form id="cf" class="off" action="https://formsubmit.co/gabrielle@analog-a.com" method="post"><div class="two"><button type="button" aria-pressed="true" data-to="gabrielle@analog-a.com" data-cc="siobhan@analog-a.com"><span>Bookings</span></button><button type="button" aria-pressed="false" data-to="info@plus5mgmt.com" data-cc=""><span>Management</span></button></div>
+<form id="cf" action="https://formsubmit.co/ky@kywilliam.com" method="post"><div class="two"><button type="button" aria-pressed="true" data-to="gabrielle@analog-a.com" data-cc="siobhan@analog-a.com"><span>Bookings</span></button><button type="button" aria-pressed="false" data-to="info@plus5mgmt.com" data-cc=""><span>Management</span></button></div>
 <p id="ad" hidden></p>
 <input name="name" placeholder="Name" aria-label="Name" autocomplete="name" required maxlength="100"><input name="email" type="email" placeholder="Email" aria-label="Email" autocomplete="email" required maxlength="200"><textarea name="message" rows="1" placeholder="Message" aria-label="Message" required maxlength="4000"></textarea>
 <input name="_honey" class="sr" tabindex="-1" autocomplete="off" aria-hidden="true"><button id="snd"><span class="u">Send</span></button><p id="said" role="status"></p></form>
@@ -189,13 +189,13 @@ all("[data-sc]").forEach(a=>a.addEventListener("click",e=>{
 $("pp").onclick=()=>W&&W.toggle();
 $("sk").oninput=()=>{drag=true;$("sk").style.setProperty("--p",$("sk").value/10+"%");$("tm").textContent=f(dur*$("sk").value/1000)};
 $("sk").onchange=()=>{drag=false;if(W&&dur)W.seekTo(dur*$("sk").value/1000)};
-// Contact box: goes to whichever team is picked. While the form has class "off" it shows the emails instead, tap to copy
-const cf=$("cf"),team=()=>cf.querySelector("[aria-pressed=true]");
-all(".two button").forEach(b=>b.onclick=()=>{all(".two button").forEach(x=>x.setAttribute("aria-pressed",x==b));cf.action="https://formsubmit.co/"+b.dataset.to;$("said").textContent="";mails()});
+// Contact box: while "hold" is set, everything goes there. Set hold="" to send to whichever team is picked. While the form has class "off" it shows the emails instead, tap to copy
+const hold="ky@kywilliam.com",cf=$("cf"),team=()=>cf.querySelector("[aria-pressed=true]");
+all(".two button").forEach(b=>b.onclick=()=>{all(".two button").forEach(x=>x.setAttribute("aria-pressed",x==b));cf.action="https://formsubmit.co/"+(hold||b.dataset.to);$("said").textContent="";mails()});
 function mails(){if(!cf.classList.contains("off"))return;const t=team().dataset,p=$("ad");p.hidden=false;p.replaceChildren(...[t.to,t.cc].filter(Boolean).map(m=>{const b=document.createElement("button");b.type="button";b.innerHTML="<span class=u></span>";b.firstChild.textContent=m;b.onclick=()=>navigator.clipboard.writeText(m).then(()=>$("said").textContent="Copied",()=>location.href="mailto:"+m);return b}))}mails();
 cf.onsubmit=async e=>{e.preventDefault();const t=team(),d=Object.fromEntries(new FormData(cf));if(d._honey)return;
   $("snd").disabled=true;$("said").textContent="Sending";
-  try{const r=await fetch("https://formsubmit.co/ajax/"+t.dataset.to,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({...d,_replyto:d.email,_cc:t.dataset.cc,_template:"table",_subject:"Ky William "+t.textContent.toLowerCase()+": "+d.name})}),j=await r.json();
+  try{const r=await fetch("https://formsubmit.co/ajax/"+(hold||t.dataset.to),{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({...d,_replyto:d.email,_cc:hold?"":t.dataset.cc,_template:"table",_subject:"Ky William "+t.textContent.toLowerCase()+": "+d.name})}),j=await r.json();
     if(!r.ok||String(j.success)!="true")throw 0;$("said").textContent="Sent.";cf.reset();window.fbq&&fbq("track","Lead")}
   catch{$("said").textContent="That didn't send. Email "+[t.dataset.to,t.dataset.cc].filter(Boolean).join(", ")}
   $("snd").disabled=false};
