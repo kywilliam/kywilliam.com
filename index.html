@@ -149,7 +149,7 @@ const f=ms=>{const s=Math.floor(ms/1000),h=Math.floor(s/3600),m=Math.floor(s/60)
 const state=on=>{B.classList.toggle("on2",on);$("pp").setAttribute("aria-label",on?"Pause":"Play")};
 const show=(p,t)=>{if(drag)return;$("sk").value=p*1000;$("sk").style.setProperty("--p",p*100+"%");$("tm").textContent=f(t)};
 function bind(){const E=SC.Widget.Events;
-  W.bind(E.PLAY,()=>{state(true);W.getDuration(d=>dur=d);W.getCurrentSound(s=>{if(s&&s.permalink_url)$("sc").href=s.permalink_url})});
+  W.bind(E.PLAY,()=>{state(true);W.getDuration(d=>dur=d);setTimeout(()=>W.getCurrentSound(s=>{if(s&&s.permalink_url)$("sc").href=s.permalink_url}),1500)});
   W.bind(E.PAUSE,()=>state(false));W.bind(E.FINISH,()=>state(false));
   W.bind(E.PLAY_PROGRESS,e=>show(e.relativePosition,e.currentPosition))}
 function play(a){
