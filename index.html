@@ -7,14 +7,14 @@
 <meta property="og:description" content="Releases, shows, sets and Andhera Records."><meta property="og:image" content="https://kywilliam.com/share.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
 <link rel="preload" href="as.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="bg-w.webp" as="image" media="(min-aspect-ratio:1/1)"><link rel="preload" href="bg-t.webp" as="image" media="(max-aspect-ratio:1/1)">
+<link rel="preload" href="bg-w-2.webp" as="image" media="(min-aspect-ratio:1/1)"><link rel="preload" href="bg-t-2.webp" as="image" media="(max-aspect-ratio:1/1)">
 <style>
 @font-face{font-family:AS;src:url(as.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+20-21,U+23-26,U+28-7E}
 :root{color-scheme:dark;--in:35px;--big:clamp(30px,3.06vw,60px);--sm:14px}
 *{box-sizing:border-box;margin:0;min-width:0}
 html,body{height:100%}
 body{background:#7d5f06;color:#fff;font:700 var(--sm)/1.25 AS,"Helvetica Neue",Helvetica,Arial,sans-serif;text-transform:uppercase;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
-#bg{position:fixed;inset:0;height:100lvh;background:url(bg-w.webp) center/cover;z-index:-1}
+#bg{position:fixed;inset:0;height:100lvh;background:url(bg-w-2.webp) center/cover;z-index:-1}
 a{color:inherit;text-decoration:none}button{all:unset;box-sizing:border-box;cursor:pointer}
 :focus-visible{outline:2px solid #fff;outline-offset:5px}[tabindex="-1"]:focus{outline:0}
 [hidden]{display:none!important}
@@ -64,7 +64,7 @@ h1{font-size:clamp(52px,6.4vw,130px);line-height:1;letter-spacing:-.02em}
 #sc{opacity:.65;padding:14px 0}#sc:hover{opacity:1}
 #w{position:fixed;left:-400px;bottom:0;width:320px;height:166px;border:0;opacity:0;pointer-events:none}
 /* words stay on the wall: --hd is where his cap starts when the photo fills the width */
-@media(max-aspect-ratio:1/1){:root{--hd:81.2vw}#bg{background-image:url(bg-t.webp);background-position:center top}
+@media(max-aspect-ratio:1/1){:root{--hd:81.2vw}#bg{background-image:url(bg-t-2.webp);background-position:center top}
  #cf{margin-top:0}
  section{height:max(38svh,var(--hd));min-height:0;padding:60px 20px 0;justify-content:safe center}#substack{padding-bottom:0}
  .ft,.tabs{position:fixed;bottom:calc(14px + env(safe-area-inset-bottom))}.playing .ft,.playing .tabs{bottom:calc(88px + env(safe-area-inset-bottom))}
@@ -99,13 +99,25 @@ h1{font-size:clamp(52px,6.4vw,130px);line-height:1;letter-spacing:-.02em}
 #zd.open small{display:none}#zd.open #zo{display:flex}.list:has(#zd.open) .row:not(#zd,:hover){opacity:.35}
 @media(min-aspect-ratio:1/1){#releases .row{padding:min(8px,1svh) 8px}section#releases:not(#home){padding-bottom:50px;--big:clamp(22px,min(2.9vw,4.2svh),56px)}}
 @media(max-width:760px){#releases .row{padding:4px 8px}#releases .row small{margin-top:3px}#zo a{min-height:30px}}
+
+#bg:after{content:"";position:absolute;inset:0;background:url(grain.webp) 0 0/180px}
+@media(min-aspect-ratio:1/1){#home h1+#now{position:absolute;top:calc(50% + 40px + clamp(36px,3.6vw,74px));margin:0}#home{padding:76px 35px 116px}}#now{display:grid;justify-items:center;gap:0;margin-top:26px;font-size:clamp(15px,1.15vw,20px)}#now a{display:flex;align-items:center;min-height:44px;gap:.6em;padding:0 8px}
+@media(max-aspect-ratio:1/1){#bg:after{background-size:109px}}
+@media(max-width:760px){#now{margin-top:16px;font-size:15px}#now a{min-height:42px}.row small{font-size:14px}.go,.tabs button{font-size:14px}#zo{font-size:14px}.tabs button{opacity:.8!important}.tabs button[aria-pressed=true]{opacity:1!important}#cf ::placeholder{opacity:.9;font-size:14px}
+ #home .ft{gap:20px}.ft{font-size:13px}#releases .row{padding:3px 8px}}
+@media(min-aspect-ratio:1/1) and (max-height:480px){#home .ft{display:none}#home h1+#now{top:calc(50% + 24px)}section:not(#home,#sets){justify-content:flex-start}#sets{padding:64px var(--in) 16px}#sets>div{width:calc((100svh - 150px)*16/9)!important}.names{margin-top:12px;padding-top:0}.vid svg{width:54px}}
+@media(min-aspect-ratio:1/1) and (max-height:650px){#releases .ft,#substack .tabs{position:static;margin-top:14px}#substack .tabs{align-self:stretch}.playing #releases{padding-bottom:90px!important}}
+@media(min-aspect-ratio:1/1) and (max-height:480px){.playing #nxt{display:none}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"MusicGroup","name":"Ky William","url":"https://kywilliam.com/","image":"https://kywilliam.com/share.jpg","genre":"House","sameAs":["https://open.spotify.com/artist/2dIpuJtQApGRmGeUobllYq","https://soundcloud.com/kywilliam","https://www.beatport.com/artist/ky-william/789011","https://www.instagram.com/kywilliam","https://twitter.com/KyWilliammusic","https://kywilliam.substack.com"]}</script>
 </head><body>
 <div id="bg" aria-hidden="true"></div>
 <nav aria-label="Main"><a href="#home" id="hm"><span>Ky William</span></a><a href="#releases"><span>Releases</span></a><a href="#shows"><span>Shows</span></a><a href="#sets"><span>Sets</span></a><a href="#label"><span>Label</span></a><a href="#substack"><span>Substack</span></a><a href="#contact"><span>Contact</span></a></nav>
 <main>
-<section id="home"><h1 tabindex="-1">Ky William</h1></section>
+<section id="home"><h1 tabindex="-1">Ky William</h1>
+<!-- both lines update themselves: the EP says out now from Jan 15, the show is the next one on the Shows page -->
+<div id="now"><a id="ep" href="https://too.fm/qe0omdk"><b>Zu Dir EP, Jan 15</b><span class="u">Pre-order</span></a><a id="nxt" href="#shows"><b>Next show</b><span class="u">Tickets</span></a></div>
+<div class="ft"><a href="https://www.instagram.com/kywilliam"><span>Instagram</span></a><a href="https://twitter.com/KyWilliammusic"><span>X</span></a><a href="https://laylo.com/kywilliam"><span>Get my texts</span></a></div></section>
 
 <section id="releases"><h2 class="sr" tabindex="-1">Releases</h2>
 <!-- data-sc: SoundCloud tracks for the player, "Title|user/track", split by ; -->
@@ -162,6 +174,10 @@ function go(first){
 // Shows drop off the day after
 const today=new Date().toLocaleDateString("en-CA"),rows=all("[data-day]");
 rows.forEach(r=>r.hidden=r.dataset.day<today);$("none").hidden=rows.some(r=>!r.hidden);
+// Homepage lines
+const nxt=rows.find(r=>!r.hidden);$("nxt").hidden=!nxt;
+if(nxt){$("nxt").href=nxt.href;$("nxt").firstChild.textContent=[...nxt.childNodes].filter(n=>n.nodeName!="SMALL").map(n=>n.textContent.trim()).filter(Boolean).join(", ")}
+if(today>="2027-01-15"){$("ep").firstChild.textContent="Zu Dir EP, out now";$("ep").lastChild.textContent="Listen";const z=$("zd");z.querySelector("small").textContent="Andhera Records";z.querySelector("#zo .u").textContent="Listen"}
 // Substack
 all(".tabs button").forEach(b=>b.onclick=()=>{all(".tabs button").forEach(x=>x.setAttribute("aria-pressed",x==b));$("say").innerHTML=(b.dataset.s||b.textContent).replace("long-term","<span>long-term</span>");$("read").href="https://kywilliam.substack.com/p/"+b.dataset.u});
 // Player: SoundCloud's own widget does the playing, these are our buttons for it
