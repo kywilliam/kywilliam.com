@@ -92,8 +92,14 @@ h1{font-size:clamp(52px,6.4vw,130px);line-height:1;letter-spacing:-.02em}
  #cf{margin-top:0}
  .eye{width:auto;height:min(150px,18svh)}#label b{margin:12px 0 4px}}
 @media(min-aspect-ratio:1/1) and (max-height:700px){#cf textarea{max-height:54px}.playing .ft{opacity:0;pointer-events:none}}
+@media(min-aspect-ratio:1/1) and (max-height:900px){.playing #releases .ft{opacity:0;pointer-events:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-.two2{margin-top:-6px}</style>
+.two2{margin-top:0}
+#zd button{display:block;width:100%;text-align:center}#zo{display:none;justify-content:center;gap:22px;font-size:var(--sm);line-height:1.25;margin-top:1px;margin-bottom:-4px}#zo a{display:flex;align-items:center;min-height:34px;padding:0 6px}
+#zd.open small{display:none}#zd.open #zo{display:flex}.list:has(#zd.open) .row:not(#zd,:hover){opacity:.35}
+@media(min-aspect-ratio:1/1){#releases .row{padding:min(8px,1svh) 8px}section#releases:not(#home){padding-bottom:50px;--big:clamp(22px,min(2.9vw,4.2svh),56px)}}
+@media(max-width:760px){#releases .row{padding:4px 8px}#releases .row small{margin-top:3px}#zo a{min-height:30px}}
+</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"MusicGroup","name":"Ky William","url":"https://kywilliam.com/","image":"https://kywilliam.com/share.jpg","genre":"House","sameAs":["https://open.spotify.com/artist/2dIpuJtQApGRmGeUobllYq","https://soundcloud.com/kywilliam","https://www.beatport.com/artist/ky-william/789011","https://www.instagram.com/kywilliam","https://twitter.com/KyWilliammusic","https://kywilliam.substack.com"]}</script>
 </head><body>
 <div id="bg" aria-hidden="true"></div>
@@ -104,6 +110,7 @@ h1{font-size:clamp(52px,6.4vw,130px);line-height:1;letter-spacing:-.02em}
 <section id="releases"><h2 class="sr" tabindex="-1">Releases</h2>
 <!-- data-sc: SoundCloud tracks for the player, "Title|user/track", split by ; -->
 <div class="list p">
+<div class="row nw" id="zd"><button type="button" aria-expanded="false" aria-controls="zo">Zu Dir EP<small>Andhera Records, out Jan 15</small></button><p id="zo"><a href="https://too.fm/qe0omdk"><span class="u">Pre-order</span></a><a href="https://arcade.andherarecs.com"><span class="u">Play the game</span></a></p></div>
 <a class="row" href="https://open.spotify.com/album/2Xt3CVmOBoX7SR0xSBfw8y" data-sc="After Midnight|thefactory93/ky-william-after-midnight;What U Want|thefactory93/ky-william-what-u-want;Crazy|thefactory93/ky-william-crazy" data-c="cover-midnight.webp" data-l="After Midnight EP">After Midnight EP<small>Factory 93</small></a>
 <a class="row" href="https://ffm.to/cc005" data-sc="Cold Gettin Bigger|kywilliam/ky-william-cold-gettin-bigger-extended-mix-1;Release The Tension|kywilliam/ky-william-suadi-release-the-tension-extended-mix-2" data-c="cover-cowboy.webp" data-l="Cold Cowboy EP">Cold Cowboy EP<small>Club Cowgirl</small></a>
 <a class="row" href="https://open.spotify.com/album/7L7VuYoCHqeDcKWHrLc31d" data-sc="Don't Go|andherarecords/dont-go;Breakbeat|andherarecords/breakbeat" data-c="cover-dontgo.webp" data-l="Don't Go EP">Don't Go EP<small>Andhera Records</small></a>
@@ -177,10 +184,12 @@ function load(n){
     i.src="https://w.soundcloud.com/player/?auto_play=true&show_artwork=false&url="+encodeURIComponent(u);B.append(i);W=SC.Widget(i);bind()}
 }
 function play(a){
+  $("zd").classList.remove("open");$("zd").firstChild.setAttribute("aria-expanded",false);
   if(now==a){stopVideo();W.toggle();return}
   now=a;q=list(a);all("[data-sc]").forEach(x=>x.classList.toggle("now",x==a));
   $("cv").hidden=!a.dataset.c;if(a.dataset.c)$("cv").src=a.dataset.c;$("pl").classList.toggle("one",q.length<2);B.classList.add("playing");load(0)
 }
+$("zd").firstChild.onclick=()=>{const o=$("zd").classList.toggle("open");$("zd").firstChild.setAttribute("aria-expanded",o)};
 $("pv").onclick=()=>load(at-1);$("nx").onclick=()=>load(at+1);
 all("[data-sc]").forEach(a=>a.addEventListener("click",e=>{
   if(e.metaKey||e.ctrlKey||e.shiftKey)return;
