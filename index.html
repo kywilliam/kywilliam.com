@@ -189,13 +189,13 @@ all("[data-sc]").forEach(a=>a.addEventListener("click",e=>{
 $("pp").onclick=()=>W&&W.toggle();
 $("sk").oninput=()=>{drag=true;$("sk").style.setProperty("--p",$("sk").value/10+"%");$("tm").textContent=f(dur*$("sk").value/1000)};
 $("sk").onchange=()=>{drag=false;if(W&&dur)W.seekTo(dur*$("sk").value/1000)};
-// Contact box: while "hold" is set, everything goes there. Set hold="" to send to whichever team is picked. While the form has class "off" it shows the emails instead, tap to copy
-const hold="ky@kywilliam.com",cf=$("cf"),team=()=>cf.querySelector("[aria-pressed=true]");
+// Contact box: while "hold" is set, everything goes there. copy=true also copies the picked team. While the form has class "off" it shows the emails instead, tap to copy
+const hold="ky@kywilliam.com",copy=false,cf=$("cf"),team=()=>cf.querySelector("[aria-pressed=true]");
 all(".two button").forEach(b=>b.onclick=()=>{all(".two button").forEach(x=>x.setAttribute("aria-pressed",x==b));cf.action="https://formsubmit.co/"+(hold||b.dataset.to);$("said").textContent="";mails()});
 function mails(){if(!cf.classList.contains("off"))return;const t=team().dataset,p=$("ad");p.hidden=false;p.replaceChildren(...[t.to,t.cc].filter(Boolean).map(m=>{const b=document.createElement("button");b.type="button";b.innerHTML="<span class=u></span>";b.firstChild.textContent=m;b.onclick=()=>navigator.clipboard.writeText(m).then(()=>$("said").textContent="Copied",()=>location.href="mailto:"+m);return b}))}mails();
 cf.onsubmit=async e=>{e.preventDefault();const t=team(),d=Object.fromEntries(new FormData(cf));if(d._honey)return;
   $("snd").disabled=true;$("said").textContent="Sending";
-  try{const r=await fetch("https://formsubmit.co/ajax/"+(hold||t.dataset.to),{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({...d,_replyto:d.email,_cc:hold?"":t.dataset.cc,_template:"table",_subject:"Ky William "+t.textContent.toLowerCase()+": "+d.name})}),j=await r.json();
+  try{const r=await fetch("https://formsubmit.co/ajax/"+(hold||t.dataset.to),{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({...(copy?{note:"Hey guys, just got this on my website, forwarding it to you."}:{}),...d,_replyto:d.email,_cc:hold?(copy?[t.dataset.to,t.dataset.cc].filter(Boolean).join(","):""):t.dataset.cc,_template:"table",_subject:"Ky William "+t.textContent.toLowerCase()+": "+d.name})}),j=await r.json();
     if(!r.ok||String(j.success)!="true")throw 0;$("said").textContent="Sent.";cf.reset();window.fbq&&fbq("track","Lead")}
   catch{$("said").textContent="That didn't send. Email "+[t.dataset.to,t.dataset.cc].filter(Boolean).join(", ")}
   $("snd").disabled=false};
